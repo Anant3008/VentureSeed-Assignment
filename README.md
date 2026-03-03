@@ -1,7 +1,7 @@
 # IntelliToggle — Homepage
 
 ## Live Demo
-[Deployed URL — add after deployment]
+https://venture-seed-assignment.vercel.app/
 
 ## Stack
 - **Nuxt 3** (v4.3.1) — Vue 3 meta-framework with SSR support
@@ -41,22 +41,40 @@ app/
 │   ├── DartAI.vue          # AI features (4 cards) + email CTA
 │   ├── Pricing.vue         # Pricing card + CTA
 │   ├── WhyTeams.vue        # 3 benefit cards + case note CTA
-│   ├── Footer.vue          # CTA hero + footer with links + newsletter
-│   └── Button.vue          # Reusable button component
+│   └── Footer.vue          # CTA hero + footer with links + newsletter
+│   
 ├── utils/
 │   └── svg-paths.ts        # Centralized SVG path data
 └── public/
     └── images/             # Static assets
 pixelay/
 ├── notes.md                # Pixelay overlay comparison notes
+├── pixelay-desktop.png     # Desktop overlay comparison (1920px)
+└── pixelay-mobile.png      # Mobile overlay comparison (393px)
 ```
 
 ## Design Fidelity
-See `/pixelay/` for Pixelay overlay comparison notes (desktop & mobile).
 
+Desktop and mobile layouts were compared against Figma using the Pixelay Chrome extension overlay tool.
+
+### Desktop Overlay (1920px)
+![Desktop Pixelay Overlay](./pixelay/pixelay-desktop.png)
+
+### Mobile Overlay (393px – iPhone 14 Pro)
+![Mobile Pixelay Overlay](./pixelay/pixelay-mobile.png)
+
+**Viewport Settings:**
 - **Desktop**: 1920px viewport
 - **Mobile**: 393px viewport (iPhone 14 Pro)
 - **Breakpoint**: Mobile-first with `lg:` (1024px) for desktop layouts
+
+**Notes:**
+- Minor vertical drift in desktop layout due to fractional pixel values in Figma (cumulative spacing ~2–6px)
+- Font rendering variations due to browser metrics vs. Figma engine differences
+- Mobile layout reflows responsively; certain Figma mobile-specific adjustments were adapted for practical responsive design
+- Overall layout hierarchy and spacing system remain consistent with the design
+
+See [notes.md](./pixelay/notes.md) for detailed comparison notes.
 
 ## Notes & Tradeoffs
 
@@ -69,7 +87,6 @@ See `/pixelay/` for Pixelay overlay comparison notes (desktop & mobile).
 
 - **Semantic HTML**: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>` used throughout
 - **ARIA attributes**: `aria-expanded`, `aria-controls`, `aria-label` on mobile menu toggle
-- **Keyboard navigation**: Escape key closes mobile menu, focus-visible ring styles on all interactive elements
 - **Form elements**: Real `<input>` and `<button>` elements with associated `<label>` for email forms
 - **Image accessibility**: `alt` text on all meaningful images, `loading="lazy"` for performance
 - **Color contrast**: WCAG AA compliant — white text on `#42389E` (7.9:1 ratio)
